@@ -1,0 +1,18 @@
+[
+  { "id": 1,  "name": "Chautari Tole public tap",     "tole": "Chautari Tole", "type": "Public tap",   "daysPerWeek": 2, "hoursPerDay": 2,  "pricePer20L": 0,  "quality": "Boil before use", "lastChecked": "2026-12-05" },
+  { "id": 2,  "name": "Ganesh Mandir stone spout",    "tole": "Mandir Tole",   "type": "Stone spout",  "daysPerWeek": 7, "hoursPerDay": 6,  "pricePer20L": 0,  "quality": "Boil before use", "lastChecked": "2026-12-05" },
+  { "id": 3,  "name": "Shrestha jar supplier",        "tole": "Bazaar Tole",   "type": "Jar water",    "daysPerWeek": 6, "hoursPerDay": 10, "pricePer20L": 60, "quality": "Treated",         "lastChecked": "2026-12-06" },
+  { "id": 4,  "name": "Pokhari Tole community well",  "tole": "Pokhari Tole",  "type": "Well",         "daysPerWeek": 7, "hoursPerDay": 12, "pricePer20L": 0,  "quality": "Not safe to drink","lastChecked": "2026-12-06" },
+  { "id": 5,  "name": "Ward office water ATM",        "tole": "Bazaar Tole",   "type": "Water ATM",    "daysPerWeek": 6, "hoursPerDay": 8,  "pricePer20L": 25, "quality": "Treated",         "lastChecked": "2026-12-06" },
+  { "id": 6,  "name": "Himal tanker service",         "tole": "Whole ward",    "type": "Tanker",       "daysPerWeek": 7, "hoursPerDay": 9,  "pricePer20L": 8,  "quality": "Boil before use", "lastChecked": "2026-12-07" },
+  { "id": 7,  "name": "School road public tap",       "tole": "School Tole",   "type": "Public tap",   "daysPerWeek": 3, "hoursPerDay": 1,  "pricePer20L": 0,  "quality": "Boil before use", "lastChecked": "2026-12-07" },
+  { "id": 8,  "name": "Kalika jar depot",             "tole": "Mandir Tole",   "type": "Jar water",    "daysPerWeek": 7, "hoursPerDay": 12, "pricePer20L": 55, "quality": "Treated",         "lastChecked": "2026-12-07" },
+  { "id": 9,  "name": "Pipal Bot stone spout",        "tole": "Pipal Tole",    "type": "Stone spout",  "daysPerWeek": 7, "hoursPerDay": 4,  "pricePer20L": 0,  "quality": "Not safe to drink","lastChecked": "2026-12-08" },
+  { "id": 10, "name": "Health post water filter",     "tole": "School Tole",   "type": "Water ATM",    "daysPerWeek": 5, "hoursPerDay": 6,  "pricePer20L": 20, "quality": "Treated",         "lastChecked": "2026-12-08" },
+  { "id": 11, "name": "Sagarmatha tanker",            "tole": "Whole ward",    "type": "Tanker",       "daysPerWeek": 6, "hoursPerDay": 8,  "pricePer20L": 10, "quality": "Boil before use", "lastChecked": "2026-12-08" },
+  { "id": 12, "name": "Khola Tole public tap",        "tole": "Khola Tole",    "type": "Public tap",   "daysPerWeek": 2, "hoursPerDay": 3,  "pricePer20L": 0,  "quality": "Boil before use", "lastChecked": "2026-12-09" },
+  { "id": 13, "name": "Pipal Tole shared well",       "tole": "Pipal Tole",    "type": "Well",         "daysPerWeek": 7, "hoursPerDay": 12, "pricePer20L": 0,  "quality": "Boil before use", "lastChecked": "2026-12-09" },
+  { "id": 14, "name": "Bazaar mini-mart jars",        "tole": "Bazaar Tole",   "type": "Jar water",    "daysPerWeek": 7, "hoursPerDay": 14, "pricePer20L": 70, "quality": "Treated",         "lastChecked": "2026-12-10" },
+  { "id": 15, "name": "Khola Tole hand pump",         "tole": "Khola Tole",    "type": "Well",         "daysPerWeek": 7, "hoursPerDay": 12, "pricePer20L": 0,  "quality": "Not safe to drink","lastChecked": "2026-12-10" },
+  { "id": 16, "name": "Youth club refill station",    "tole": "Pokhari Tole",  "type": "Water ATM",    "daysPerWeek": 4, "hoursPerDay": 5,  "pricePer20L": 15, "quality": "Treated",         "lastChecked": "2026-12-10" }
+]

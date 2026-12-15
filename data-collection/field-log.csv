@@ -1,0 +1,17 @@
+form_no,date,source_name,tole,type,days_per_week,hours_per_day,price_per_20L,quality,asked,how,consent,notes
+F01,2026-12-05,Chautari Tole public tap,Chautari Tole,Public tap,2,2,0,Boil before use,tap committee member,visit,yes,Comes Sun and Wed 5-7 am
+F02,2026-12-05,Ganesh Mandir stone spout,Mandir Tole,Stone spout,7,6,0,Boil before use,temple caretaker,visit,yes,Flow drops in dry season
+F03,2026-12-06,Shrestha jar supplier,Bazaar Tole,Jar water,6,10,60,Treated,shopkeeper,visit,yes,Closed Saturday
+F04,2026-12-06,Pokhari Tole community well,Pokhari Tole,Well,7,12,0,Not safe to drink,resident,visit,yes,Used for washing only
+F05,2026-12-06,Ward office water ATM,Bazaar Tole,Water ATM,6,8,25,Treated,ward office staff,visit,yes,Card or coins
+F06,2026-12-07,Himal tanker service,Whole ward,Tanker,7,9,8,Boil before use,driver,phone (business line),yes,Rs 2000 per 5000 L tanker
+F07,2026-12-07,School road public tap,School Tole,Public tap,3,1,0,Boil before use,resident,visit,yes,Very short supply window
+F08,2026-12-07,Kalika jar depot,Mandir Tole,Jar water,7,12,55,Treated,shop owner,visit,yes,
+F09,2026-12-08,Pipal Bot stone spout,Pipal Tole,Stone spout,7,4,0,Not safe to drink,resident,visit,yes,Drain nearby
+F10,2026-12-08,Health post water filter,School Tole,Water ATM,5,6,20,Treated,health assistant,visit,yes,Weekdays only
+F11,2026-12-08,Sagarmatha tanker,Whole ward,Tanker,6,8,10,Boil before use,office staff,phone (business line),yes,Rs 2500 per 5000 L tanker
+F12,2026-12-09,Khola Tole public tap,Khola Tole,Public tap,2,3,0,Boil before use,tap committee member,visit,yes,
+F13,2026-12-09,Pipal Tole shared well,Pipal Tole,Well,7,12,0,Boil before use,resident,visit,yes,Cleaned in October
+F14,2026-12-10,Bazaar mini-mart jars,Bazaar Tole,Jar water,7,14,70,Treated,cashier,visit,yes,Branded jars
+F15,2026-12-10,Khola Tole hand pump,Khola Tole,Well,7,12,0,Not safe to drink,resident,visit,yes,Iron smell
+F16,2026-12-10,Youth club refill station,Pokhari Tole,Water ATM,4,5,15,Treated,club volunteer,visit,yes,Sun Mon Wed Fri
