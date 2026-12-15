@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Where to get drinking water in Ward 4: taps, spouts, wells, tankers and jar water, with days, hours and prices.">
+  <title>Water Finder Ward 4 | SDG 6 Clean Water</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before the page paints, so it does not flash.
+    if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">💧 Water Finder</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#sources">Water sources</a></li>
+        <li><a href="#report">Report</a></li>
+        <li><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <h1>Where can Ward 4 get clean drinking water?</h1>
+      <p>Pipe water comes only two or three days a week. This page lists every tap, spout, well, tanker and jar seller in the ward, so you can find water today and know if it is safe to drink.</p>
+      <p class="sample-note" role="note"><strong>Sample data:</strong> the records on this page are fictional and were made for a teaching example.</p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">SDG 6 and our problem</h2>
+      <div class="about-grid">
+        <figure class="about-photo">
+          <img src="images/water-queue.svg" alt="Drawing of people waiting in line with buckets at a public tap" width="480" height="300">
+          <figcaption>A morning queue at a public tap on supply day.</figcaption>
+        </figure>
+        <div>
+          <p>SDG 6 asks that everyone has safe and affordable drinking water by 2030. In our ward the public taps run only on a few days, so families queue early, buy jars, or call tankers. People with less money often drink from wells that are not safe.</p>
+          <p class="figure-stat"><strong>2.2 billion</strong> people in the world still did not have safely managed drinking water in 2022.</p>
+          <p class="source">Source: WHO and UNICEF Joint Monitoring Programme (JMP), <cite>Progress on household drinking water, sanitation and hygiene 2000 to 2022</cite>, 2023.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="finder" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Water sources in Ward 4</h2>
+
+      <form class="controls" id="controls" role="search" aria-label="Filter water sources">
+        <div class="field">
+          <label for="search">Search name or tole</label>
+          <input type="search" id="search" placeholder="e.g. Bazaar" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="type-filter">Type</label>
+          <select id="type-filter">
+            <option value="all">All types</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by price</label>
+          <select id="sort">
+            <option value="none">No sorting</option>
+            <option value="price-asc">Cheapest first</option>
+            <option value="price-desc">Most expensive first</option>
+          </select>
+        </div>
+        <div class="field field-check">
+          <input type="checkbox" id="fav-only">
+          <label for="fav-only">Saved only</label>
+        </div>
+      </form>
+
+      <div class="summary" id="summary" aria-live="polite"></div>
+
+      <div class="chart-wrap">
+        <h3>Price for 20 litres (Rs)</h3>
+        <div class="chart" id="chart"></div>
+      </div>
+
+      <p class="message" id="message" hidden></p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="report" id="report" aria-labelledby="report-title">
+      <h2 id="report-title">Report a new water source</h2>
+      <p>Know a source that is missing? Add it here. It is saved on this device.</p>
+      <form id="report-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Name <span aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" required minlength="3" aria-describedby="f-name-err">
+            <p class="error" id="f-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-tole">Tole <span aria-hidden="true">*</span></label>
+            <input id="f-tole" name="tole" type="text" required aria-describedby="f-tole-err">
+            <p class="error" id="f-tole-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-type">Type <span aria-hidden="true">*</span></label>
+            <select id="f-type" name="type" required aria-describedby="f-type-err">
+              <option value="">Choose a type</option>
+            </select>
+            <p class="error" id="f-type-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-days">Days per week <span aria-hidden="true">*</span></label>
+            <input id="f-days" name="daysPerWeek" type="number" min="1" max="7" required aria-describedby="f-days-err">
+            <p class="error" id="f-days-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-hours">Hours per day <span aria-hidden="true">*</span></label>
+            <input id="f-hours" name="hoursPerDay" type="number" min="1" max="24" required aria-describedby="f-hours-err">
+            <p class="error" id="f-hours-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-price">Price for 20 L in Rs (0 if free) <span aria-hidden="true">*</span></label>
+            <input id="f-price" name="pricePer20L" type="number" min="0" max="500" required aria-describedby="f-price-err">
+            <p class="error" id="f-price-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-quality">Water quality <span aria-hidden="true">*</span></label>
+            <select id="f-quality" name="quality" required aria-describedby="f-quality-err">
+              <option value="">Choose quality</option>
+              <option>Treated</option>
+              <option>Boil before use</option>
+              <option>Not safe to drink</option>
+            </select>
+            <p class="error" id="f-quality-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-date">Date you checked <span aria-hidden="true">*</span></label>
+            <input id="f-date" name="lastChecked" type="date" required aria-describedby="f-date-err">
+            <p class="error" id="f-date-err"></p>
+          </div>
+        </div>
+        <button class="btn" type="submit">Add water source</button>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Water Finder Ward 4 · A Web Technology (BIT60124) sample project · Sample data, December 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
