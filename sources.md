@@ -25,4 +25,6 @@ All records were collected with the questionnaire in [`data-collection/questionn
 
 Tanker price per 20 L = tanker price ÷ 250 (a 5000 L tanker fills 250 jars of 20 L).
 
+The Nepal figure (about 16% of people using safely managed drinking water in 2022) is the JMP estimate as published by the World Bank, indicator SH.H2O.SMDW.ZS: https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS?locations=NP
+
 The world figure on the page comes from: WHO and UNICEF Joint Monitoring Programme, *Progress on household drinking water, sanitation and hygiene 2000 to 2022*, 2023 (https://washdata.org).
