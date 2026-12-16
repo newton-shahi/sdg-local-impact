@@ -2,37 +2,43 @@
 
 Live URL: https://newton-shahi.github.io/sdg-local-impact/
 
-Values below were recorded on 16 December 2026. Screenshots go in `screenshots/` (DevTools > Network tab, "Disable cache" off, then reload).
-
-![Network tab, first load](screenshots/network-first-load.png)
-![Network tab, second load](screenshots/network-second-load.png)
+Screenshots were taken in Chrome DevTools, Network tab, on 16 December 2026 ("Disable cache" off).
 
 ## 1. Method and status code
 
-| Request | Method | Status | Content-Type |
-|---------|--------|--------|--------------|
-| `/sdg-local-impact/` (the page) | GET | 200 OK | text/html; charset=utf-8 |
-| `/sdg-local-impact/data.json` (from `fetch()`) | GET | 200 OK | application/json; charset=utf-8 |
+![Network tab, first load](screenshots/network-first-load.png)
 
-Both are GET because the browser only asks to read them. 200 means the server found the file and sent it.
+| Request | Method | Status | Type |
+|---------|--------|--------|------|
+| `/sdg-local-impact/` (the page) | GET | 200 OK | document |
+| `/sdg-local-impact/data.json` (from `fetch()`, initiator `script.js:38`) | GET | 200 OK | fetch |
+
+Both are GET because the browser only asks to read them. 200 means the server found the file and sent it. The Initiator column shows *who* asked for each file: the HTML page asked for the CSS, JS and images, and `script.js` line 38 asked for `data.json`.
 
 ## 2. Three response headers
+
+![Headers of the data.json request](screenshots/network-data-json-headers.png)
 
 | Header | Value | Meaning |
 |--------|-------|---------|
 | `Cache-Control` | `max-age=600` | The browser may reuse this copy for 600 seconds (10 minutes) without asking the server again. |
-| `ETag` | `"6b21cb21-dc6"` (data.json) | A fingerprint of this version of the file. Next time, the browser sends it back in `If-None-Match` to ask "has it changed?". |
-| `Strict-Transport-Security` | `max-age=31556952` | For about one year, the browser must only use HTTPS for this host, never plain HTTP. |
+| `Content-Type` | `application/json; charset=utf-8` | Tells the browser the body is JSON text in UTF-8, so `response.json()` can parse it. |
+| `ETag` | `W/"6b21e122-dc6"` | A fingerprint of this version of the file (`W/` means "weak": same content, maybe compressed differently). Next time the browser sends it back in `If-None-Match` to ask "has it changed?". |
 
-Other headers worth noticing: `Server: GitHub.com`, `X-Cache: MISS` and `Via: 1.1 varnish` (the reply came through a CDN cache, here a server in Mumbai, `cache-bom-...`), and `Last-Modified` (when the file last changed).
+Also worth noticing: `Content-Encoding: gzip` (the file was compressed on the way, 724 bytes instead of about 3.5 kB), `Server: GitHub.com`, and `X-Cache: HIT` with `X-Served-By: cache-bom-...`: the copy came from a CDN cache server in Mumbai, not from GitHub's main servers.
 
 ## 3. What happens on a second load
 
-- Within 10 minutes: DevTools shows **"(memory cache)" or "(disk cache)"** in the Size column. No request reaches the network, because `max-age=600` has not expired.
-- After 10 minutes (or with a normal reload that revalidates): the browser sends `If-None-Match: "6b21cb21-dc6"`. The file has not changed, so the server answers **`304 Not Modified`** with no body, and the browser uses its saved copy. Tested from the terminal:
+![Network tab, second load](screenshots/network-second-load.png)
+
+- **The page itself: `304 Not Modified`**, only 0.2 kB. The browser asked "has it changed?" (`If-None-Match`), the server said no, and the browser used its saved copy.
+- **Everything else: "(memory cache)" or "(disk cache)", 0 ms.** These files were still inside their 10-minute `max-age`, so the browser did not even ask the network.
+- The status bar shows the difference: **504 kB transferred** on the first load, **150 B** on the second.
+
+The same revalidation can be seen from the terminal:
 
 ```
-curl -I -H 'If-None-Match: "6b21cb21-dc6"' https://newton-shahi.github.io/sdg-local-impact/data.json
+curl -I -H 'If-None-Match: "<etag from the first response>"' https://newton-shahi.github.io/sdg-local-impact/data.json
 HTTP/1.1 304 Not Modified
 ```
 
