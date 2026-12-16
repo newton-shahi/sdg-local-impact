@@ -87,6 +87,17 @@ function qualityClass(quality) {
   return "q-unsafe";
 }
 
+const TYPE_IMAGES = {
+  "Public tap": "type-public-tap",
+  "Stone spout": "type-stone-spout",
+  "Well": "type-well",
+  "Tanker": "type-tanker",
+  "Jar water": "type-jar-water",
+  "Water ATM": "type-water-atm",
+};
+
+const imageFor = (type) => `images/${TYPE_IMAGES[type] ?? "type-public-tap"}.jpg`;
+
 const formatPrice = (price) => (price === 0 ? "Free" : `Rs ${price}`);
 
 function escapeHtml(text) {
@@ -102,6 +113,7 @@ function createCard(source) {
   article.className = "card";
   article.dataset.id = id;
   article.innerHTML = `
+    <img class="card-img" src="${imageFor(type)}" alt="Example of a ${escapeHtml(type.toLowerCase())}" width="800" height="600" loading="lazy">
     <div class="card-top">
       <h3>${escapeHtml(name)}</h3>
       <button class="fav-btn" type="button" data-action="favourite"

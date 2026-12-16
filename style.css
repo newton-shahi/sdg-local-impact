@@ -108,6 +108,14 @@ h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 }
 
 /* ===== Hero and about ===== */
+.hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+
 .hero p { color: var(--muted); max-width: 60ch; }
 
 .sample-note {
@@ -120,6 +128,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 .about-grid { display: grid; gap: 1.5rem; }
 
 .about-photo { margin: 0; }
+.about-photo img { border-radius: var(--radius); aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
 .about-photo figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.3rem; }
 
 .figure-stat {
@@ -210,6 +219,16 @@ input, select {
   flex-direction: column;
   gap: 0.4rem;
 }
+
+.card-img {
+  width: calc(100% + 2rem);
+  margin: -1rem -1rem 0.5rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.card { overflow: hidden; }
 
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
 .card h3 { margin: 0; }
