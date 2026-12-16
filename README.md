@@ -32,3 +32,6 @@ A resident who needs water today: where to get it, when it is open, what 20 litr
 
 ## Run locally
 `fetch()` does not work from a double-clicked file. Use VS Code Live Server, or run `python -m http.server` in this folder and open http://localhost:8000.
+
+## Images
+The photos in `images/` are AI-generated example images for this sample project. A real submission should use your own photos of the places you visited.
