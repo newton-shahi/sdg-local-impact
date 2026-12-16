@@ -294,6 +294,24 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(
   min-height: 44px;
   cursor: pointer;
 }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.btn-secondary { background: var(--accent); color: var(--text); border: 1px solid var(--border); }
+
+.edit-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  margin-top: auto;
+  align-self: flex-start;
+  background: none;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
 .form-status { color: var(--ok); font-weight: 600; }
 
 .site-footer {
@@ -309,7 +327,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(
   h1 { font-size: 2.2rem; }
   .controls { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .summary { grid-template-columns: repeat(4, 1fr); }
+  .summary { grid-template-columns: repeat(3, 1fr); }
   .form-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -319,6 +337,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(
   .about-grid { grid-template-columns: 1fr 1.3fr; align-items: center; }
   .controls { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; }
   .cards { grid-template-columns: repeat(3, 1fr); }
+  .summary { grid-template-columns: repeat(5, 1fr); }
   .form-grid { grid-template-columns: repeat(4, 1fr); }
   .bar-row { grid-template-columns: 12rem 1fr 3rem; }
 }

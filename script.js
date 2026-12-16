@@ -1,10 +1,10 @@
 // ===== State =====
 const FAV_KEY = "waterFavourites";
-const ADDED_KEY = "waterAddedSources";
+const LOCAL_KEY = "waterLocalRecords"; // records added or updated on this device
 const THEME_KEY = "theme";
 
 let allSources = [];                          // records from data.json + records added with the form
-let favourites = loadFromStorage(FAV_KEY, []); // array of ids
+let favourites = loadFromStorage(FAV_KEY, []).map(String); // array of ids, kept as strings
 
 // ===== Elements =====
 const cardsEl = document.querySelector("#cards");
@@ -38,8 +38,7 @@ async function loadSources() {
     const response = await fetch("data.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const records = await response.json();
-    const added = loadFromStorage(ADDED_KEY, []);
-    allSources = [...records, ...added];
+    allSources = mergeLocalRecords(records, loadFromStorage(LOCAL_KEY, []));
     fillTypeOptions();
     readFiltersFromUrl();
     update();
@@ -47,6 +46,21 @@ async function loadSources() {
     console.error("Could not load data.json:", error);
     showMessage("Sorry, the water data could not be loaded. Check your connection and refresh the page.", true);
   }
+}
+
+// A local record with the same id replaces the original; the rest are new.
+function mergeLocalRecords(records, localRecords) {
+  const updated = records.map((record) => localRecords.find(({ id }) => id === record.id) ?? record);
+  const added = localRecords.filter(({ id }) => !records.some((record) => record.id === id));
+  return [...updated, ...added];
+}
+
+// Today's date as YYYY-MM-DD in the user's own time zone (toISOString would give the UTC date).
+function todayLocal() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
 }
 
 // ===== Filtering, sorting =====
@@ -59,7 +73,7 @@ function matchesSearch({ name, tole }, text) {
 
 const matchesType = ({ type }, selected) => selected === "all" || type === selected;
 
-const isFavourite = (id) => favourites.includes(id);
+const isFavourite = (id) => favourites.includes(String(id));
 
 function sortSources(sources, order) {
   const copy = [...sources];
@@ -107,7 +121,7 @@ function escapeHtml(text) {
 }
 
 function createCard(source) {
-  const { id, name, tole, type, daysPerWeek, hoursPerDay, pricePer20L, quality, lastChecked, isNew } = source;
+  const { id, name, tole, type, daysPerWeek, hoursPerDay, pricePer20L, quality, lastChecked, isNew, isEdited } = source;
   const saved = isFavourite(id);
   const article = document.createElement("article");
   article.className = "card";
@@ -119,14 +133,15 @@ function createCard(source) {
       <button class="fav-btn" type="button" data-action="favourite"
         aria-pressed="${saved}" aria-label="Save ${escapeHtml(name)}">${saved ? "★" : "☆"}</button>
     </div>
-    <span class="tag ${isNew ? "tag-new" : ""}">${escapeHtml(type)}${isNew ? " · added by you" : ""}</span>
+    <span class="tag ${isNew || isEdited ? "tag-new" : ""}">${escapeHtml(type)}${isNew ? " · added by you" : ""}${isEdited ? " · updated by you" : ""}</span>
     <dl>
       <dt>Tole</dt><dd>${escapeHtml(tole)}</dd>
       <dt>Open</dt><dd>${daysPerWeek} days a week, ${hoursPerDay} h a day</dd>
       <dt>Price (20 L)</dt><dd>${formatPrice(pricePer20L)}</dd>
       <dt>Quality</dt><dd class="${qualityClass(quality)}">${escapeHtml(quality)}</dd>
       <dt>Checked</dt><dd><time datetime="${escapeHtml(lastChecked)}">${escapeHtml(lastChecked)}</time></dd>
-    </dl>`;
+    </dl>
+    <button class="edit-btn" type="button" data-action="edit">Update this source</button>`;
   return article;
 }
 
@@ -155,7 +170,8 @@ function renderSummary(sources) {
     <div class="stat"><b>${count}</b><span>sources shown</span></div>
     <div class="stat"><b>${safe} of ${count}</b><span>treated and safe to drink</span></div>
     <div class="stat"><b>${free}</b><span>free sources</span></div>
-    <div class="stat"><b>Rs ${averagePaid}</b><span>average price where you pay (open daily: ${daily})</span></div>`;
+    <div class="stat"><b>Rs ${averagePaid}</b><span>average price for 20 L where you pay</span></div>
+    <div class="stat"><b>${daily} of ${count}</b><span>open every day of the week</span></div>`;
 }
 
 function renderChart(sources) {
@@ -225,22 +241,54 @@ function toggleFavourite(id) {
 }
 
 cardsEl.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-action='favourite']");
+  const button = event.target.closest("[data-action]");
   if (!button) return;
-  const id = Number(button.closest(".card").dataset.id);
-  toggleFavourite(id);
-  // keep keyboard focus on the same button after re-render
-  cardsEl.querySelector(`.card[data-id="${id}"] .fav-btn`)?.focus();
+  const id = button.closest(".card").dataset.id; // dataset values are always strings
+  if (button.dataset.action === "favourite") {
+    toggleFavourite(id);
+    // keep keyboard focus on the same button after re-render
+    cardsEl.querySelector(`.card[data-id="${id}"] .fav-btn`)?.focus();
+  }
+  if (button.dataset.action === "edit") startEditing(id);
 });
 
 // ===== Report form with validation =====
+let editingId = null; // null = adding a new source, otherwise the id being updated
+const formTitleEl = document.querySelector("#report-title");
+const submitBtnEl = formEl.querySelector("button[type='submit']");
+const cancelBtnEl = document.querySelector("#cancel-edit");
+
+function startEditing(id) {
+  const source = allSources.find((s) => String(s.id) === id);
+  editingId = id;
+  Object.entries(source).forEach(([field, value]) => {
+    if (formEl.elements[field]) formEl.elements[field].value = value;
+  });
+  formTitleEl.textContent = `Update: ${source.name}`;
+  submitBtnEl.textContent = "Save update";
+  cancelBtnEl.hidden = false;
+  formStatusEl.textContent = "";
+  document.querySelector("#report").scrollIntoView();
+  formEl.elements.name.focus();
+}
+
+function stopEditing() {
+  editingId = null;
+  formEl.reset();
+  showFormErrors({});
+  formTitleEl.textContent = "Report a new water source";
+  submitBtnEl.textContent = "Add water source";
+  cancelBtnEl.hidden = true;
+}
+
+cancelBtnEl.addEventListener("click", stopEditing);
 function validateForm(values) {
   const errors = {};
   const { name, tole, type, daysPerWeek, hoursPerDay, pricePer20L, quality, lastChecked } = values;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocal();
 
   if (name.trim().length < 3) errors.name = "Write a name with at least 3 letters.";
-  else if (allSources.some((s) => s.name.toLowerCase() === name.trim().toLowerCase())) errors.name = "This source is already on the list.";
+  else if (allSources.some((s) => String(s.id) !== editingId && s.name.toLowerCase() === name.trim().toLowerCase())) errors.name = "This source is already on the list.";
   if (!tole.trim()) errors.tole = "Write the tole where this source is.";
   if (!type) errors.type = "Choose a type.";
   if (!Number.isInteger(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 7) errors.daysPerWeek = "Days must be a whole number from 1 to 7.";
@@ -275,13 +323,25 @@ function showFormErrors(errors) {
   });
 }
 
+function saveLocalRecord(record) {
+  const localRecords = loadFromStorage(LOCAL_KEY, []).filter(({ id }) => id !== record.id);
+  saveToStorage(LOCAL_KEY, [...localRecords, record]);
+}
+
 function addSource(values) {
-  const nextId = Math.max(0, ...allSources.map(({ id }) => id)) + 1;
-  const newSource = { ...values, id: nextId, name: values.name.trim(), tole: values.tole.trim(), isNew: true };
+  // A text id like "local-1734312000000" can never clash with the number ids in data.json.
+  const newSource = { ...values, id: `local-${Date.now()}`, isNew: true };
   allSources = [...allSources, newSource];
-  const added = allSources.filter(({ isNew }) => isNew);
-  saveToStorage(ADDED_KEY, added);
+  saveLocalRecord(newSource);
   return newSource;
+}
+
+function updateSource(values) {
+  const old = allSources.find(({ id }) => String(id) === editingId);
+  const updated = { ...old, ...values, isEdited: !old.isNew };
+  allSources = allSources.map((source) => (source === old ? updated : source));
+  saveLocalRecord(updated);
+  return updated;
 }
 
 formEl.addEventListener("submit", (event) => {
@@ -295,9 +355,11 @@ formEl.addEventListener("submit", (event) => {
     formEl.querySelector(`[name="${firstError}"]`).focus();
     return;
   }
-  const { name } = addSource(values);
-  formEl.reset();
-  formStatusEl.textContent = `Thank you! "${name}" was added to the list.`;
+  const cleanValues = { ...values, name: values.name.trim(), tole: values.tole.trim() };
+  const wasEditing = editingId !== null;
+  const { name } = wasEditing ? updateSource(cleanValues) : addSource(cleanValues);
+  stopEditing();
+  formStatusEl.textContent = wasEditing ? `Thank you! "${name}" was updated.` : `Thank you! "${name}" was added to the list.`;
   update();
 });
 
@@ -323,5 +385,5 @@ themeToggleEl.addEventListener("click", () => {
 
 // ===== Start =====
 applyTheme(localStorage.getItem(THEME_KEY) === "dark");
-document.querySelector("#f-date").max = new Date().toISOString().slice(0, 10);
+document.querySelector("#f-date").max = todayLocal();
 loadSources();

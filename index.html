@@ -44,7 +44,8 @@
         <div>
           <p>SDG 6 asks that everyone has safe and affordable drinking water by 2030. In our ward the public taps run only on a few days, so families queue early, buy jars, or call tankers. People with less money often drink from wells that are not safe.</p>
           <p class="figure-stat"><strong>2.2 billion</strong> people in the world still did not have safely managed drinking water in 2022.</p>
-          <p class="source">Source: WHO and UNICEF Joint Monitoring Programme (JMP), <cite>Progress on household drinking water, sanitation and hygiene 2000 to 2022</cite>, 2023.</p>
+          <p class="figure-stat"><strong>About 16%</strong> of people in Nepal used safely managed drinking water in 2022: water at home, available when needed and free from contamination.</p>
+          <p class="source">Sources: WHO and UNICEF Joint Monitoring Programme (JMP), <cite>Progress on household drinking water, sanitation and hygiene 2000 to 2022</cite>, 2023; Nepal figure from the JMP estimate as published by the World Bank (indicator SH.H2O.SMDW.ZS).</p>
         </div>
       </div>
     </section>
@@ -90,7 +91,7 @@
 
     <section class="report" id="report" aria-labelledby="report-title">
       <h2 id="report-title">Report a new water source</h2>
-      <p>Know a source that is missing? Add it here. It is saved on this device.</p>
+      <p>Know a source that is missing, or has something changed? Add it here, or press "Update this source" on a card. Changes are saved on this device.</p>
       <form id="report-form" novalidate>
         <div class="form-grid">
           <div class="field">
@@ -141,7 +142,10 @@
             <p class="error" id="f-date-err"></p>
           </div>
         </div>
-        <button class="btn" type="submit">Add water source</button>
+        <div class="form-actions">
+          <button class="btn" type="submit">Add water source</button>
+          <button class="btn btn-secondary" type="button" id="cancel-edit" hidden>Cancel update</button>
+        </div>
         <p class="form-status" id="form-status" aria-live="polite"></p>
       </form>
     </section>
